@@ -13,7 +13,6 @@ generations = 100
 F = 0.8
 CR = 0.9
 limite = [(0.0, 1.0)] * nr_servers
-
 def evaluate(weights):
     return fitness(weights, requests, random_values)
 
@@ -25,13 +24,11 @@ for i in range(len(best_weights)):
     print(f"Server {i + 1}: {best_weights[i] * 100:.2f}%")
 print(f"Fitness: {best_fitness:.4f}")
 print(f"Cost: {-best_fitness:.4f}")
-
 servers, reject, waiting_times = simulate(best_weights, requests, random_values)
 utils, imbalance, rejection_rate, average_waiting = calculate_metrics(servers, reject, waiting_times, requests)
 print("\nServer utilization:")
 for i in range(len(utils)):
     print(f"Server {i + 1}: {utils[i] * 100:.2f}%")
-
 print(f"\nTotal requests: {len(requests)}")
 print(f"Accepted requests: {len(waiting_times)}")
 print(f"Rejected requests: {reject}")
