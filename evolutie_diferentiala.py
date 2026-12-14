@@ -10,17 +10,10 @@ def evolutie_diferentiala(
     CR: float = 0.9,
     seed: int | None = None,
 ) -> tuple[list[float], float]:
-    """Întoarce perechea (cel mai bun vector găsit, fitness-ul său).
 
-    Un fitness mai mare este preferat. Fiecare pereche din limite definește
-    intervalul de inițializare al unei gene. Mutația poate depăși intervalul.
-    Se presupun cel puțin o genă, minimum 4 indivizi, nr_generatii >= 0,
-    0 < F <= 2 și 0 <= CR <= 1. Parametrul seed permite repetarea rulării.
-    """
     rng = Random(seed)
     nr_gene = len(limite)
 
-    # Inițializare și calculul adaptării pentru fiecare cromozom.
     populatie = []
     for _ in range(nr_indivizi):
         individ = [rng.uniform(inf, sup) for inf, sup in limite]
@@ -30,8 +23,8 @@ def evolutie_diferentiala(
         populatie_noua = []
 
         for i, (individ, scor) in enumerate(populatie):
-            alti_indici = [j for j in range(nr_indivizi) if j != i]
-            r1, r2, r3 = rng.sample(alti_indici, 3)
+            alti_indivizi = [j for j in range(nr_indivizi) if j != i]
+            r1, r2, r3 = rng.sample(alti_indivizi, 3)
             x1 = populatie[r1][0]
             x2 = populatie[r2][0]
             baza = populatie[r3][0]
@@ -42,7 +35,6 @@ def evolutie_diferentiala(
                 if j == gena_obligatorie or rng.random() < CR:
                     candidat[j] = baza[j] + F * (x1[j] - x2[j])
 
-          
             scor_candidat = fitness(candidat)
             if scor_candidat >= scor:
                 populatie_noua.append((candidat, scor_candidat))
