@@ -59,7 +59,7 @@ if __name__ == "__main__":
         nr_generatii=settings.generation,
         F=settings.mutation_amp_fact,
         CR=settings.crossover_rate,
-        seed=random.randint(-sys.maxsize - 1, sys.maxsize),
+        seed=settings.seed,
     )
 
     evolutionary_weights = fin.portfolio_weights(chromosome)
