@@ -109,6 +109,7 @@ class Settings(BaseSettings):
     mutation_amp_fact: float
     crossover_rate: float
     seed: int
+    chromosome_size: int
 
     model_config = SettingsConfigDict(env_file='.env')
 
